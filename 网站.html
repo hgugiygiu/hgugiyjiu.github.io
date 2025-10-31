@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>靖阳社区 - 杜靖阳的资源分享站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 登录界面 */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .login-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .login-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .login-tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .login-form {
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            transform: translateY(-2px);
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* 主网站界面 */
+        .main-website {
+            display: none;
+        }
+
+        /* 用户信息 */
+        .user-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            color: white;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .creator {
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.1em;
+        }
+
+        /* 导航栏 */
+        .nav {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* 下载网格 */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .download-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .category {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .download-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .download-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .file-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            color: #666;
+            border-left: 4px solid #667eea;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: scale(1.05);
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 30px;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.2em; }
+            .nav ul { flex-direction: column; gap: 10px; }
+            .download-grid { grid-template-columns: 1fr; }
+            .container { padding: 15px; }
+            .user-info { position: static; text-align: center; margin-bottom: 20px; }
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .download-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+        /* 聊天界面样式 */
+.chat-container { display: flex; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 600px; margin-bottom: 30px; }
+.chat-sidebar { width: 300px; border-right: 1px solid #eee; background: #f8f9fa; border-radius: 15px 0 0 15px; }
+.chat-header { padding: 20px; font-weight: bold; font-size: 1.2em; border-bottom: 1px solid #eee; background: white; border-radius: 15px 0 0 0; }
+.chat-list { padding: 10px; }
+.chat-item { display: flex; align-items: center; padding: 15px; border-radius: 10px; cursor: pointer; transition: background 0.3s ease; }
+.chat-item:hover { background: #e9ecef; }
+.chat-item.active { background: #667eea; color: white; }
+.chat-avatar { width: 50px; height: 50px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 1.5em; margin-right: 15px; }
+.chat-name { font-weight: bold; margin-bottom: 5px; }
+.chat-last-msg { font-size: 0.9em; opacity: 0.7; }
+.chat-main { flex: 1; display: flex; flex-direction: column; }
+.chat-room-header { padding: 20px; border-bottom: 1px solid #eee; background: white; border-radius: 0 15px 0 0; }
+.room-name { font-weight: bold; font-size: 1.2em; }
+.room-desc { font-size: 0.9em; color: #666; margin-top: 5px; }
+.chat-messages { flex: 1; padding: 20px; overflow-y: auto; background: #f0f2f5; }
+.message { margin-bottom: 15px; display: flex; }
+.message.self { justify-content: flex-end; }
+.message.other { justify-content: flex-start; }
+.message.system { justify-content: center; }
+.message-content { max-width: 70%; padding: 12px 16px; border-radius: 18px; word-wrap: break-word; position: relative; }
+.message.self .message-content { background: #95ec69; border-bottom-right-radius: 5px; }
+.message.other .message-content { background: white; border-bottom-left-radius: 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+.message.system .message-content { background: rgba(0,0,0,0.1); color: #666; font-size: 0.9em; padding: 8px 16px; }
+.sender-name { font-size: 0.8em; color: #666; margin-bottom: 5px; font-weight: bold; }
+.chat-input-container { display: flex; padding: 20px; border-top: 1px solid #eee; background: white; border-radius: 0 0 15px 0; }
+.chat-input { flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 25px; font-size: 16px; outline: none; }
+.chat-input:focus { border-color: #667eea; }
+.send-btn { background: #07c160; color: white; border: none; padding: 12px 25px; border-radius: 25px; margin-left: 10px; cursor: pointer; font-weight: bold; transition: background 0.3s ease; }
+.send-btn:hover { background: #06ae56; }
+        /* 音乐播放器样式 */
+        .music-player {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+
+        .player-header h3 {
+            color: #333;
+            font-size: 1.4em;
+        }
+
+        .player-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            transform: translateY(-2px);
+        }
+
+        .playlist {
+            margin-bottom: 20px;
+        }
+
+        .song-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .song-item:hover {
+            background: #f8f9fa;
+        }
+
+        .song-item.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .song-title {
+            font-weight: bold;
+        }
+
+        .song-duration {
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        .player-progress {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .song-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        #currentSong {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #ddd;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🎯 靖阳社区</h1>
+                <p>欢迎回来，请登录</p >
+            </div>
+            
+            <div class="login-tabs">
+                <div class="login-tab active" onclick="switchTab('login')">登录</div>
+                <div class="login-tab" onclick="switchTab('register')">注册</div>
+            </div>
+
+            <!-- 登录表单 -->
+            <div class="login-form active" id="loginForm">
+                <div class="form-group">
+                    <label>用户名：</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label>密码：</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码">
+                </div>
+                <div class="message" id="loginMessage"></div>
+                <button class="login-btn" onclick="login()">登录</button>
+            </div>
+
+            <!-- 注册表单 -->
+            <div class="login-form" id="registerForm">
+                <div class="form-group">
+                    <label>用户名：</label>
+                    <input type="text" id="regUsername" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label>邮箱：</label>
+                    <input type="email" id="regEmail" placeholder="请输入邮箱">
+                </div>
+                <div class="form-group">
+                    <label>密码：</label>
+                    <input type="password" id="regPassword" placeholder="请输入密码">
+                </div>
+                <div class="form-group">
+                    <label>确认密码：</label>
+                    <input type="password" id="regConfirmPassword" placeholder="请再次输入密码">
+                </div>
+                <div class="message" id="regMessage"></div>
+                <button class="login-btn" onclick="register()">注册</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主网站内容 -->
+    <div class="main-website" id="mainWebsite">
+        <div class="container">
+            <!-- 用户信息 -->
+            <div class="user-info" id="userInfo">
+                <span>欢迎，<span id="userName"></span></span>
+                <button class="logout-btn" onclick="logout()">退出</button>
+            </div>
+
+            <!-- 头部 -->
+            <div class="header">
+                <h1>🎯 靖阳社区</h1>
+                <p>杜靖阳的个人资源下载中心</p >
+                <div class="creator">创建者：杜靖阳</div>
+            </div>
+
+            <!-- 导航 -->
+            <nav class="nav">
+                <ul>
+                    <li><a href=" ">软件工具</a ></li>
+                    <li><a href="#design">设计资源</a ></li>
+                    <li><a href="#study">学习资料</a ></li>
+                    <li><a href="#media">媒体资源</a ></li>
+                </ul>
+            </nav>
+
+           <!-- 聊天界面 -->
+<div class="chat-container">
+    <div class="chat-sidebar">
+        <div class="chat-header">群聊</div>
+        <div class="chat-list">
+            <div class="chat-item active" onclick="switchChat('测试群')">
+                <div class="chat-avatar">👥</div>
+                <div class="chat-info">
+                    <div class="chat-name">测试群</div>
+                    <div class="chat-last-msg">点击进入聊天</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="chat-main">
+        <div class="chat-room-header">
+            <div class="room-name">测试群</div>
+            <div class="room-desc">群聊 · 3人</div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message system">
+                <div class="message-content">欢迎来到测试群！</div>
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="输入消息..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">发送</button>
+        </div>
+    </div>
+</div>
+<!-- 音乐播放器 -->
+<div class="music-player">
+    <div class="player-header">
+        <h3>🎵 音乐播放器</h3>
+        <div class="player-controls">
+            <button class="control-btn" onclick="togglePlay()" id="playBtn">▶️ 播放</button>
+            <button class="control-btn" onclick="prevSong()">⏮️ 上一首</button>
+            <button class="control-btn" onclick="nextSong()">⏭️ 下一首</button>
+        </div>
+    </div>
+    
+    <div class="playlist">
+        <div class="song-item active" onclick="playSong(0)">
+            <span class="song-title">牵丝戏</span>
+            <span class="song-duration">03:45</span>
+        </div>
+        <div class="song-item" onclick="playSong(1)">
+            <span class="song-title">Mengenta Potion</span>
+            <span class="song-duration">04:20</span>
+        </div>
+        <div class="song-item" onclick="playSong(2)">
+            <span class="song-title">Montngem Xonada</span>
+            <span class="song-duration">03:55</span>
+        </div>
+    </div>
+    
+    <div class="player-progress">
+        <div class="song-info">
+            <span id="currentSong">牵丝戏</span>
+            <span id="currentTime">00:00</span> / <span id="totalTime">03:45</span>
+        </div>
+        <div class="progress-bar" onclick="seek(event)">
+            <div class="progress" id="progress"></div>
+        </div>
+    </div>
+    
+    <audio id="audioPlayer" loop></audio>
+</div>
+            <!-- 页脚 -->
+            <div class="footer">
+                <p>© 2024 靖阳社区 - 由杜靖阳创建和维护</p >
+                <p>📧 联系: 您的邮箱 | 🌐 版本: 2.0</p >
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 检查是否已登录
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                showMainWebsite(savedUser);
+            }
+        }
+
+        // 切换登录/注册标签
+        function switchTab(tab) {
+            document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                document.querySelector('.login-tab:nth-child(1)').classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelector('.login-tab:nth-child(2)').classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+
+        // 显示消息
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `message ${type}`;
+            element.style.display = 'block';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 3000);
+        }
+
+        // 注册功能
+        function register() {
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (!username || !email || !password || !confirmPassword) {
+                showMessage('regMessage', '请填写所有字段', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage('regMessage', '两次输入的密码不一致', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage('regMessage', '密码长度至少6位', 'error');
+                return;
+            }
+
+            // 保存用户信息到本地存储
+            const userData = {
+                username: username,
+                email: email,
+                password: password,
+                registerTime: new Date().toISOString()
+            };
+
+            localStorage.setItem('user_' + username, JSON.stringify(userData));
+            showMessage('regMessage', '注册成功！请登录', 'success');
+            
+            // 清空表单
+            document.getElementById('regUsername').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+            
+            // 切换到登录标签
+            setTimeout(() => switchTab('login'), 1000);
+        }
+
+        // 登录功能
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showMessage('loginMessage', '请填写用户名和密码', 'error');
+                return;
+            }
+
+            // 从本地存储获取用户信息
+            const userData = localStorage.getItem('user_' + username);
+            
+            if (!userData) {
+                showMessage('loginMessage', '用户不存在', 'error');
+                return;
+            }
+
+            const user = JSON.parse(userData);
+            
+            if (user.password !== password) {
+                showMessage('loginMessage', '密码错误', 'error');
+                return;
+            }
+
+            // 登录成功
+            showMainWebsite(username);
+        }
+
+        // 显示主网站
+        function showMainWebsite(username) {
+            // 保存登录状态
+            localStorage.setItem('currentUser', username);
+            
+            // 切换界面
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('mainWebsite').style.display = 'block';
+            document.getElementById('userName').textContent = username;
+        }
+
+        // 退出登录
+        function logout() {
+            localStorage.removeItem('currentUser');
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('mainWebsite').style.display = 'none';
+            
+            // 清空登录表单
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        // 下载文件函数
+        function downloadFile(filename) {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                alert('请先登录！');
+                return;
+            }
+            
+            const message = `开始下载: ${filename}\n用户: ${currentUser}\n\n提示：这是一个演示页面。\n实际使用时需要配置真实文件下载链接。`;
+            alert(message);
+        }
+
+        // 页面加载时检查登录状态
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            
+            // 平滑滚动
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                });
+            });
+        });
+        // 聊天功能
+let currentChat = '测试群';
+
+function switchChat(chatName) {
+    currentChat = chatName;
+    document.querySelector('.room-name').textContent = chatName;
+    document.querySelectorAll('.chat-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    document.querySelector('.chat-item').classList.add('active');
+}
+
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    const currentUser = localStorage.getItem('currentUser');
+    if (!currentUser) {
+        alert('请先登录！');
+        return;
+    }
+    
+    // 添加消息到聊天框
+    addMessage(currentUser, message, 'self');
+    
+    // 清空输入框
+    input.value = '';
+}
+
+function addMessage(sender, content, type) {
+    const messagesContainer = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${type}`;
+    
+    messageDiv.innerHTML = `
+        <div class="message-content">
+            <div class="sender-name">${sender}</div>
+            ${content}
+        </div>
+    `;
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function handleKeyPress(e) {
+    if (e.key === 'Enter') {
+        sendMessage();
+    }
+}
+        // 音乐播放器功能
+        const songs = [
+            {
+                title: "牵丝戏",
+                duration: "03:45",
+                url: "牵丝戏-银临&Aki阿杰.mp3"  // 需要替换为真实链接
+            },
+            {
+                title: "Mengenta Potion", 
+                duration: "04:20",
+                url: "https://example.com/mengenta-potion.mp3"  // 需要替换为真实链接
+            },
+            {
+                title: "Montngem Xonada",
+                duration: "03:55", 
+                url: "https://example.com/montngem-xonada.mp3"  // 需要替换为真实链接
+            }
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        const audioPlayer = document.getElementById('audioPlayer');
+
+        // 播放指定歌曲
+        function playSong(index) {
+            currentSongIndex = index;
+            const song = songs[index];
+            
+            // 更新播放器显示
+            document.getElementById('currentSong').textContent = song.title;
+            document.getElementById('totalTime').textContent = song.duration;
+            
+            // 更新歌曲列表激活状态
+            document.querySelectorAll('.song-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // 设置音频源并播放
+            audioPlayer.src = song.url;
+            audioPlayer.play();
+            isPlaying = true;
+            document.getElementById('playBtn').innerHTML = '⏸️ 暂停';
+            
+            // 重置进度
+            updateProgress();
+        }
+
+        // 播放/暂停
+        function togglePlay() {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                isPlaying = true;
+                document.getElementById('playBtn').innerHTML = '⏸️ 暂停';
+            } else {
+                audioPlayer.pause();
+                isPlaying = false;
+                document.getElementById('playBtn').innerHTML = '▶️ 播放';
+            }
+        }
+
+        // 上一首
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            playSong(currentSongIndex);
+        }
+
+        // 下一首
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            playSong(currentSongIndex);
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const progress = document.getElementById('progress');
+            const currentTime = document.getElementById('currentTime');
+            
+            const percent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            progress.style.width = percent + '%';
+            
+            // 更新时间显示
+            const minutes = Math.floor(audioPlayer.currentTime / 60);
+            const seconds = Math.floor(audioPlayer.currentTime % 60);
+            currentTime.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // 点击进度条跳转
+        function seek(event) {
+            const progressBar = event.currentTarget;
+            const clickPosition = event.offsetX;
+            const totalWidth = progressBar.offsetWidth;
+            const percent = clickPosition / totalWidth;
+            
+            audioPlayer.currentTime = percent * audioPlayer.duration;
+        }
+
+        // 音频事件监听
+        audioPlayer.addEventListener('timeupdate', updateProgress);
+        audioPlayer.addEventListener('ended', nextSong);
+
+        // 页面加载后自动播放第一首
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                playSong(0);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
